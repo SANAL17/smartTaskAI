@@ -44,9 +44,6 @@ export default function LoginForm() {
       });
 
       const data = await response.json();
-
-      // console.log(response)
-
       if (response.ok) {
         const token = data.token;
         const user = data.user;
