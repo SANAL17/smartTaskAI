@@ -4,7 +4,7 @@ export default function DashboardSkeleton() {
         <div className="space-y-6 animate-pulse">
 
 
-            {/* Charts and AI card */}
+            {/* Charts and AI card Design and*/}
             <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-[2fr_1fr]">
 
                 {/* Productivity chart skeleton */}
