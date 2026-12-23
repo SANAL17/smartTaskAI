@@ -175,9 +175,6 @@ export default function TaskHomePage() {
     ).length;
 
 
-
-
-
     const fetchTasks = async () => {
         try {
             const userData = localStorage.getItem("user");
@@ -277,7 +274,6 @@ export default function TaskHomePage() {
             </div>
 
             {/* STATS */}
-
             <div className="mb-4 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
 
                 {/* Total Tasks */}
@@ -326,8 +322,6 @@ export default function TaskHomePage() {
 
             </div>
 
-
-
             {/* TOOLBAR */}
             <div className="mb-5 flex flex-col justify-between gap-4 rounded-2xl border border-purple-400/15 bg-gradient-to-r from-[#171027] via-[#110d20] to-[#19102c] p-4 shadow-lg shadow-purple-950/20 md:flex-row md:items-center">
 
@@ -365,8 +359,6 @@ export default function TaskHomePage() {
 
                 </div>
             </div>
-
-
 
             {/* KANBAN VIEW */}
             {view === "kanban" && (
@@ -527,9 +519,6 @@ export default function TaskHomePage() {
 
                 </div>
             )}
-
-
-            {/* LIST VIEW */}
 
             {/* LIST VIEW */}
             {view === "list" && (

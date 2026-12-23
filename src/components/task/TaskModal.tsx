@@ -52,7 +52,6 @@ export default function TaskModal({
     console.log("form", form);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
-
     const [aiPrompt, setAiPrompt] = useState("");
     const [aiLoading, setAiLoading] = useState(false);
     const [aiError, setAiError] = useState("");
@@ -207,8 +206,6 @@ export default function TaskModal({
             setLoading(false);
         }
     };
-
-
 
     const handleGenerateAI = async () => {
         if (!aiPrompt.trim()) {
