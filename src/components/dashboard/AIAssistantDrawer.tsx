@@ -2,7 +2,7 @@
 "use client";
 
 import API_URL from "@/lib/api";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Send, X, Sparkles, Bot, User } from "lucide-react";
 
 type Message = {
@@ -22,9 +22,33 @@ export default function AIAssistantDrawer({
     const [messages, setMessages] = useState<Message[]>([]);
     const [prompt, setPrompt] = useState("");
     const [loading, setLoading] = useState(false);
+    const messagesContainerRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        const container = messagesContainerRef.current;
+        if (container) {
+            container.scrollTo({
+                top: container.scrollHeight,
+                behavior: "smooth",
+            });
+        }
+    }, [messages, loading]);
 
     const sendMessage = async () => {
         if (!prompt.trim() || loading) return;
+
+        const token = localStorage.getItem("token");
+
+        if (!token) {
+            setMessages([
+                ...messages,
+                {
+                    role: "model",
+                    text: "Your session has expired. Please log in again.",
+                },
+            ]);
+            return;
+        }
 
         const userMessage: Message = {
             role: "user",
@@ -40,9 +64,12 @@ export default function AIAssistantDrawer({
         try {
             const response = await fetch(`${API_URL}/api/ai/chat`, {
                 method: "POST",
+
                 headers: {
                     "Content-Type": "application/json",
+                    Authorization: `Bearer ${token}`,
                 },
+
                 body: JSON.stringify({
                     prompt: userMessage.text,
                     history: messages,
@@ -70,9 +97,13 @@ export default function AIAssistantDrawer({
                 ...updatedMessages,
                 {
                     role: "model",
-                    text: "Sorry, I couldn't generate a response. Please try again.",
+                    text:
+                        error instanceof Error
+                            ? error.message
+                            : "Sorry, something went wrong.",
                 },
             ]);
+
         } finally {
             setLoading(false);
         }
@@ -115,7 +146,10 @@ export default function AIAssistantDrawer({
                 </div>
 
                 {/* Messages */}
-                <div className="flex-1 space-y-5 overflow-y-auto p-5">
+                <div
+                    ref={messagesContainerRef}
+                    className="min-h-0 flex-1 space-y-5 overflow-y-auto p-5"
+                >
 
                     {messages.length === 0 && (
                         <div className="flex h-full flex-col items-center justify-center text-center">
@@ -137,11 +171,10 @@ export default function AIAssistantDrawer({
                     {messages.map((message, index) => (
                         <div
                             key={index}
-                            className={`flex gap-3 ${
-                                message.role === "user"
+                            className={`flex gap-3 ${message.role === "user"
                                     ? "justify-end"
                                     : "justify-start"
-                            }`}
+                                }`}
                         >
                             {message.role === "model" && (
                                 <div className="h-8 w-8 shrink-0 rounded-lg bg-violet-500/20 p-1.5">
@@ -150,11 +183,10 @@ export default function AIAssistantDrawer({
                             )}
 
                             <div
-                                className={`max-w-[80%] whitespace-pre-wrap rounded-2xl px-4 py-3 text-sm leading-6 ${
-                                    message.role === "user"
+                                className={`max-w-[80%] whitespace-pre-wrap rounded-2xl px-4 py-3 text-sm leading-6 ${message.role === "user"
                                         ? "bg-violet-600 text-white"
                                         : "bg-white/5 text-gray-200"
-                                }`}
+                                    }`}
                             >
                                 {message.text}
                             </div>
@@ -204,7 +236,7 @@ export default function AIAssistantDrawer({
                         </button>
                     </div>
 
-                   
+
                 </div>
             </div>
         </div>

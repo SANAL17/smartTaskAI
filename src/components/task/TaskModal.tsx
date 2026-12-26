@@ -3,6 +3,7 @@
 
 import API_URL from "@/lib/api";
 import { log } from "console";
+import { ChevronRight, LoaderCircle, Sparkles } from "lucide-react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
@@ -352,14 +353,37 @@ export default function TaskModal({
                                     </p>
                                 )}
 
+
                                 <button
                                     type="button"
                                     onClick={handleGenerateAI}
                                     disabled={aiLoading}
-                                    className="mt-3 rounded-xl bg-purple-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-purple-700 disabled:opacity-50"
+                                    className="group relative flex w-full items-center gap-4 overflow-hidden rounded-2xl border border-violet-400/50 bg-gradient-to-r from-violet-500/15 via-indigo-500/10 to-slate-900/70 px-5 py-2 text-white shadow-[0_0_25px_rgba(139,92,246,0.15)] backdrop-blur-xl transition-all duration-300 hover:border-violet-300/80 hover:shadow-[0_0_5px_rgba(139,92,246,0.3)] disabled:cursor-not-allowed disabled:opacity-70"
                                 >
-                                    {aiLoading ? "Generating..." : "✨ Generate Task"}
+                                    <span className="flex items-center justify-center text-violet-300 drop-shadow-[0_0_10px_rgba(167,139,250,0.8)]">
+                                        {aiLoading ? (
+                                            <LoaderCircle className="h-5 w-5 animate-spin" />
+                                        ) : (
+                                            <Sparkles className="h-6 w-6" />
+                                        )}
+                                    </span>
+
+                                    <span className="h-10 w-px bg-violet-300/30" />
+
+                                    <span className="flex-1 text-left  tracking-wide">
+                                        {aiLoading ? "Generating your task..." : "Generate Task with AI"}
+                                    </span>
+
+                                    <span className="flex h-11 w-11 items-center justify-center rounded-full bg-violet-300/10 text-2xl transition-all duration-300 group-hover:bg-violet-300/20 group-hover:translate-x-1">
+                                        <ChevronRight />
+                                    </span>
+
+                                    {aiLoading && (
+                                        <span className="absolute inset-y-0 left-0 w-1/3 -translate-x-full animate-[shimmer_1.5s_infinite] bg-gradient-to-r from-transparent via-violet-300/15 to-transparent" />
+                                    )}
                                 </button>
+
+
 
                                 {subtasks.length > 0 && (
                                     <div className="mt-4 rounded-xl border border-purple-100 bg-white p-4">
