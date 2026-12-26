@@ -7,6 +7,9 @@ import { Toaster } from "sonner";
 export const metadata: Metadata = {
     title: "SmartTask AI",
     description: "Smart Task Management Application",
+    icons: {
+        icon: "/images/AiLogoo.png",
+    },
 };
 
 export default function RootLayout({
